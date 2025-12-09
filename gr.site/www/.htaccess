@@ -1,0 +1,7 @@
+Options -Indexes
+AddDefaultCharset utf-8
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_URI} !((\.\/|\/)(PublicAccess)\/{1}(.*)$)
+RewriteRule ^(.*) index.php?%1 [QSA,L]

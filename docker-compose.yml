@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    container_name: gr_site_web
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    volumes:
+      - ./gr.site:/var/www/gr.site
+      - ./gr.site.conf:/etc/apache2/sites-available/gr.site.conf
+
+  db:
+    image: mysql:latest
+    container_name: gr_site_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: gr_site_mdb
+      MYSQL_USER: gr_site_user
+      MYSQL_PASSWORD: gr_site_passw
+    volumes:
+      - gr.site_db_data:/var/lib/mysql
+      
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: gr_site_pma
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_USER: gr_site_user
+      PMA_PASSWORD: gr_site_passw
+      PMA_ABSOLUTE_URI: http://localhost:8081/
+    ports:
+      - "8081:80"
+      
+volumes:
+  gr.site_db_data:

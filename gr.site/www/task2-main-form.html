@@ -1,0 +1,14 @@
+<div id="<?php echo $xFormId_STR; ?>" class="x-form" data-csrf_data='<?php echo $CSRFData_JSON; ?>' data-req_addr="<?php echo $xReqAddr_STR; ?>">
+
+<div class="x-field x-user-visible x-ssf-addr">
+<div class="x-capt">Введите адрес :</div>
+<input id="<?php echo $ffGeoAddrId_STR; ?>" type="text" name="<?php echo MainApp\_FIELD_GEO_ADDR_NAME_STR; ?>" class="x-input">
+</div><!--x-field-->
+
+<div id="<?php echo $xSendButtonId_STR; ?>" class="x-button x-last-visible-elem" onclick="MainLib.xForms.onSendButtonClick(this.parentNode, this, Task2['handleMainFormResp'], 1);">Подтвердить</div>
+
+<div class="x-resp-box">
+<div id="id_for_testing_only_1" class="x-resp-content"></div>
+</div>
+
+</div>
